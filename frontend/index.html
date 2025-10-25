@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Классификатор Сайтов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Классификатор Сайтов</h1>
+            <p>Определяет тип сайта с помощью ИИ</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <input type="text" id="urlInput" placeholder="Введите URL (например: apple.com)" autocomplete="off">
+                <button id="analyzeBtn">Анализировать</button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Анализирую сайт...</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div id="result" class="result hidden">
+                <div class="result-header">
+                    <span class="result-icon">✅</span>
+                    <h2>Результат</h2>
+                </div>
+                <div class="result-content">
+                    <div class="result-item">
+                        <strong>Тип сайта:</strong>
+                        <span id="siteType" class="site-type"></span>
+                    </div>
+                    <div class="result-item">
+                        <strong>Объяснение:</strong>
+                        <p id="siteReason"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenAI GPT-4</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
