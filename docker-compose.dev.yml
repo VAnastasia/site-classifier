@@ -1,0 +1,15 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=True
+    command: python app.py
+
+  frontend:
+    volumes:
+      - ./frontend:/usr/share/nginx/html

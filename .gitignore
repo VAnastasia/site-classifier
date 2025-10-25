@@ -88,3 +88,6 @@ tmp/
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# Docker
+docker-compose.override.yml

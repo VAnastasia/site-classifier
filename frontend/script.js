@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5001';
+const API_URL = window.location.origin + '/api';
 
 const urlInput = document.getElementById('urlInput');
 const analyzeBtn = document.getElementById('analyzeBtn');

@@ -109,7 +109,7 @@ cd backend
 python app.py
 ```
 
-Backend запустится на `http://localhost:5001`
+Backend запустится на `http://localhost:5000`
 
 ### Шаг 5: Запуск Frontend
 
@@ -127,6 +127,63 @@ python -m http.server 8000
 ```
 
 Откройте браузер и перейдите на `http://localhost:8000`
+
+## 🐳 Запуск с Docker
+
+### Быстрый старт
+
+1. Убедись, что .env файл создан
+```cp backend/.env.example backend/.env```
+
+Отредактируй backend/.env и добавь свой OPENAI_API_KEY
+2. Запусти контейнеры
+```docker-compose up -d```
+
+3. Открой браузер
+Frontend: http://localhost:8080
+Backend API: http://localhost:5000
+
+### Остановка
+
+```docker-compose down```
+
+
+### Просмотр логов
+
+Все сервисы
+```docker-compose logs -f```
+
+Только backend
+```docker-compose logs -f backend```
+
+Только frontend
+```docker-compose logs -f frontend```
+
+### Режим разработки (с hot-reload)
+
+```docker-compose -f docker-compose.yml -f docker-compose.dev.yml up```
+
+### Пересборка после изменений
+
+```docker-compose up -d --build```
+
+### Полная очистка
+
+```docker-compose down -v```
+```docker system prune -a```
+
+## 📊 Проверка работоспособности
+
+После запуска:
+
+1. **Backend health check**: http://localhost:5000/health
+2. **Frontend**: http://localhost:8080
+3. **Тест API**: 
+```
+curl -X POST http://localhost:5000/classify
+-H "Content-Type: application/json"
+-d '{"url": "apple.com"}'
+```
 
 ## 📖 Использование
 
@@ -226,7 +283,6 @@ stackoverflow.com   → Forum
 - [ ] История анализов
 - [ ] Экспорт результатов в JSON/CSV
 - [ ] Поддержка batch-анализа (несколько URL)
-- [ ] Docker контейнеризация
 - [ ] CI/CD pipeline
 - [ ] Unit и интеграционные тесты
 
@@ -246,7 +302,7 @@ Pull requests приветствуются! Для серьезных измен
 
 Если у вас возникли проблемы:
 
-1. Проверьте, что backend запущен на порту 5001
+1. Проверьте, что backend запущен на порту 5000
 2. Убедитесь, что OpenAI API ключ валиден
 3. Проверьте консоль браузера на наличие ошибок
 4. Проверьте логи backend сервера
